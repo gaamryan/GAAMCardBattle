@@ -4,6 +4,8 @@ All notable changes to GAAM Card Battle. Convention: add an entry under **Unrele
 
 ## Unreleased
 
+- **Backend moved to the shared `gaam-sites` Supabase project** (schema `card_battle`). `config.js → cloud` gains `schema`; sign-ups now carry `app: "card-battle"` metadata, and the auto-confirm trigger only confirms accounts with that tag (other sites share the project). Accounts, profile, stats, match reports and the published config were copied over unchanged; same logins.
+
 - **Explicit voice lines toggle** — voice-pack keys can ship a `<key>_explicit.mp3` variant; when Admin → Music → "explicit lines" is On (the default, admin-publishable), the spicy take plays instead. The explicit SUPER ATTACK take is now active; keys without an explicit variant are unaffected.
 
 - **Recorded announcer pack installed** — 34 ElevenLabs takes transcribed, identified, and renamed into `assets/voice/` (rounds 1–7, battle start, final round, hurry/time's up, supers, revive ×2, snap, combo + incredible, all results, new card, rematch, interjections). Combo call-outs now voice ("COMBO!" at 2–3 chained hits, "INCREDIBLE!" at 4+); spare takes kept as inactive `_alt` files; two explicit takes deliberately left inactive. All 26 active lines verified loading and routing.

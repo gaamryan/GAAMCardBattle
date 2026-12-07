@@ -3350,7 +3350,7 @@ const Cloud={
   init(){
     const c=CFG.cloud;
     if(!c||!c.url||!c.anonKey||!window.supabase)return;
-    try{this.sb=window.supabase.createClient(c.url,c.anonKey);}catch(e){this.sb=null;return;}
+    try{this.sb=window.supabase.createClient(c.url,c.anonKey,{db:{schema:c.schema||"public"}});}catch(e){this.sb=null;return;}
     this.fetchConfig();
     this.sb.auth.onAuthStateChange((_ev,session)=>{this._setUser(session?session.user:null);});
     this.sb.auth.getSession().then(({data})=>this._setUser(data&&data.session?data.session.user:null))
@@ -3382,7 +3382,8 @@ const Cloud={
     if(changed&&!$("userOverlay").classList.contains("hidden"))renderAccounts();
   },
   async signUp(email,pass){
-    const {data,error}=await this.sb.auth.signUp({email,password:pass});
+    /* app tag: the shared project only auto-confirms sign-ups tagged card-battle */
+    const {data,error}=await this.sb.auth.signUp({email,password:pass,options:{data:{app:"card-battle"}}});
     if(error)return error.message;
     if(data&&!data.session){
       /* accounts are auto-confirmed server-side; finish by signing in */
